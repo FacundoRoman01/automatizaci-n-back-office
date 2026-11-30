@@ -1,6 +1,6 @@
 # Limpieza de ventas
 
-Aplicación web sencilla para preparar archivos de ventas para facturación. Se carga un Excel, se normalizan nombres, fechas, CUIT y montos; después se muestran los totales de neto e IVA y se descarga un nuevo libro con tres pestañas: **Resumen**, **Listo para facturar** y **Revisar errores**.
+Aplicación web para preparar archivos de ventas para facturación. Se carga un Excel, se normalizan nombres, fechas, CUIT y montos; después se muestran los totales de neto e IVA y se descarga un nuevo libro con tres pestañas: **Resumen**, **Listo para facturar** y **Revisar errores**.
 
 El proceso conserva una sola fila por `id_venta` y envía a revisión las ventas con fecha inválida, CUIT que no tenga 11 dígitos o monto vacío, cero o negativo. El IVA se calcula al 21% sobre las ventas válidas.
 
