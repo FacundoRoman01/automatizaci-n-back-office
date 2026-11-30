@@ -1,0 +1,24 @@
+# Limpieza de ventas
+
+Aplicación web sencilla para preparar archivos de ventas para facturación. Se carga un Excel, se normalizan nombres, fechas, CUIT y montos; después se muestran los totales de neto e IVA y se descarga un nuevo libro con tres pestañas: **Resumen**, **Listo para facturar** y **Revisar errores**.
+
+El proceso conserva una sola fila por `id_venta` y envía a revisión las ventas con fecha inválida, CUIT que no tenga 11 dígitos o monto vacío, cero o negativo. El IVA se calcula al 21% sobre las ventas válidas.
+
+## Cómo ejecutarlo
+
+Desde la carpeta del proyecto, en Windows:
+
+```powershell
+py -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m streamlit run app.py
+```
+
+La app acepta archivos `.xlsx` con las columnas `id_venta`, `fecha`, `cliente`, `cuit`, `metodo_pago`, `monto_total` y `estado`. El archivo de ejemplo usa datos ficticios y está en `data/ventas_sucias.xlsx`.
+
+## Estructura
+
+- `app.py`: pantalla de carga, totales y descarga.
+- `ventas/`: limpieza, validaciones y creación del Excel.
+- `data/`: archivo de entrada de ejemplo.
+- `salidas/`: ejemplo de archivo procesado.

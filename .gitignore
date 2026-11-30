@@ -1,1 +1,4 @@
-"venv/`n__pycache__/`n" | Out-File -Encoding utf8 .gitignore
+venv/
+__pycache__/
+*.py[cod]
+.streamlit/secrets.toml
