@@ -1,5 +1,4 @@
 from datetime import date
-from io import BytesIO
 from pathlib import Path
 
 import streamlit as st
@@ -17,10 +16,20 @@ st.set_page_config(
 )
 
 st.title("🧾 Limpieza de ventas")
-st.write("El ejemplo se procesa automáticamente. También podés reemplazarlo con tu propio Excel.")
+st.write("Descargá el Excel de ejemplo o subí un archivo para procesarlo.")
+
+if ARCHIVO_EJEMPLO.is_file():
+    st.download_button(
+        "📥 Descargar Excel crudo de ejemplo",
+        data=ARCHIVO_EJEMPLO.read_bytes(),
+        file_name="ventas_sucias.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    )
+else:
+    st.warning("No se encontró el archivo de ejemplo en data/ventas_sucias.xlsx.")
 
 archivo_subido = st.file_uploader(
-    "Opcional: subir otro archivo de ventas (.xlsx)",
+    "Subí el Excel de ventas que querés procesar",
     type=["xlsx"],
     help="Debe incluir id_venta, fecha, cliente, cuit, metodo_pago, monto_total y estado.",
 )
@@ -28,11 +37,7 @@ archivo_subido = st.file_uploader(
 if archivo_subido is not None:
     archivo_a_procesar = archivo_subido
 else:
-    archivo_a_procesar = BytesIO(ARCHIVO_EJEMPLO.read_bytes()) if ARCHIVO_EJEMPLO.is_file() else None
-    if archivo_a_procesar is not None:
-        st.info("Estás viendo resultados con el archivo de ejemplo; sus datos son ficticios.")
-    else:
-        st.error("No se encontró el archivo de ejemplo en data/ventas_sucias.xlsx.")
+    archivo_a_procesar = None
 
 
 if archivo_a_procesar is not None:
@@ -67,4 +72,4 @@ if archivo_a_procesar is not None:
     except Exception as exc:
         st.error(f"No se pudo procesar el archivo: {exc}")
 else:
-    st.info("Subí un archivo .xlsx para generar el reporte.")
+    st.info("Descargá el ejemplo para ver el formato esperado. El procesamiento empieza cuando subís un archivo .xlsx.")
