@@ -2,7 +2,7 @@
 
 Automatización de datos para preparar archivos de ventas para facturación. Se carga un Excel, se normalizan nombres, fechas, CUIT y montos; después se muestran los totales de neto e IVA y se descarga un nuevo libro con tres pestañas: **Resumen**, **Listo para facturar** y **Revisar errores**.
 
-El proceso conserva una sola fila por `id_venta` y envía a revisión las ventas con fecha inválida, CUIT que no tenga 11 dígitos o monto vacío, cero o negativo. El IVA se calcula al 21% sobre las ventas válidas.
+El proceso envía a revisión todas las filas que compartan un `id_venta`, verifica formato, prefijo y dígito de control del CUIT, y marca fechas inválidas o montos vacíos, cero o negativos. La verificación del CUIT es matemática; no consulta su existencia o estado en ARCA. El IVA se calcula al 21% sobre las ventas válidas.
 
 ## Cómo ejecutarlo
 
