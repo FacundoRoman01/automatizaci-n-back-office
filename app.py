@@ -16,59 +16,23 @@ st.set_page_config(
     layout="centered",
 )
 
-
-def _activar_ejemplo():
-    st.session_state["usar_ejemplo"] = True
-
-
-def _usar_archivo_subido():
-    st.session_state["usar_ejemplo"] = False
-
-
-if "usar_ejemplo" not in st.session_state:
-    st.session_state["usar_ejemplo"] = False
-
 st.title("🧾 Limpieza de ventas")
-st.write("Subí tu Excel o probá la demo con los datos de ejemplo.")
+st.write("El ejemplo se procesa automáticamente. También podés reemplazarlo con tu propio Excel.")
 
-columna_carga, columna_acciones = st.columns([2, 1])
-with columna_carga:
-    archivo_subido = st.file_uploader(
-        "Arrastrá el Excel de ventas aquí",
-        type=["xlsx"],
-        key="archivo_usuario",
-        on_change=_usar_archivo_subido,
-        help="Debe incluir id_venta, fecha, cliente, cuit, metodo_pago, monto_total y estado.",
-    )
+archivo_subido = st.file_uploader(
+    "Opcional: subir otro archivo de ventas (.xlsx)",
+    type=["xlsx"],
+    help="Debe incluir id_venta, fecha, cliente, cuit, metodo_pago, monto_total y estado.",
+)
 
-with columna_acciones:
-    st.button(
-        "⚡ Probar con datos de ejemplo",
-        on_click=_activar_ejemplo,
-        type="primary",
-        use_container_width=True,
-        disabled=not ARCHIVO_EJEMPLO.is_file(),
-    )
-    if ARCHIVO_EJEMPLO.is_file():
-        st.download_button(
-            "📥 Descargar Excel crudo de ejemplo",
-            data=ARCHIVO_EJEMPLO.read_bytes(),
-            file_name="ventas_sucias.xlsx",
-            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            use_container_width=True,
-        )
-    else:
-        st.caption("El archivo de ejemplo no está disponible.")
-
-
-usar_ejemplo = st.session_state["usar_ejemplo"]
-if usar_ejemplo and ARCHIVO_EJEMPLO.is_file():
-    archivo_a_procesar = BytesIO(ARCHIVO_EJEMPLO.read_bytes())
-    st.info("Estás viendo resultados con el archivo de ejemplo; sus datos son ficticios.")
-elif archivo_subido is not None:
+if archivo_subido is not None:
     archivo_a_procesar = archivo_subido
 else:
-    archivo_a_procesar = None
+    archivo_a_procesar = BytesIO(ARCHIVO_EJEMPLO.read_bytes()) if ARCHIVO_EJEMPLO.is_file() else None
+    if archivo_a_procesar is not None:
+        st.info("Estás viendo resultados con el archivo de ejemplo; sus datos son ficticios.")
+    else:
+        st.error("No se encontró el archivo de ejemplo en data/ventas_sucias.xlsx.")
 
 
 if archivo_a_procesar is not None:
@@ -103,4 +67,4 @@ if archivo_a_procesar is not None:
     except Exception as exc:
         st.error(f"No se pudo procesar el archivo: {exc}")
 else:
-    st.info("Elegí un archivo .xlsx o probá la demo con los datos de ejemplo.")
+    st.info("Subí un archivo .xlsx para generar el reporte.")
