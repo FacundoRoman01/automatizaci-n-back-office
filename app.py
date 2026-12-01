@@ -18,6 +18,31 @@ st.set_page_config(
 st.title("🧾 Limpieza de ventas")
 st.write("Descargá el Excel de ejemplo o subí un archivo para procesarlo.")
 
+with st.sidebar.expander("Opciones de validación (opcional)"):
+    st.caption(
+        "Para la mayoría de los archivos podés dejar estos valores como están. "
+        "Cambialos solo si tu contador te indica otra regla."
+    )
+    tope_consumidor_final = st.number_input(
+        "Importe máximo sin documento ($)",
+        min_value=0,
+        value=10_000_000,
+        step=100_000,
+        help=(
+            "Si una venta no tiene CUIT, CUIL ni DNI y llega a este importe, "
+            "se envía a Revisar errores."
+        ),
+    )
+    asumir_consumidor_final = st.checkbox(
+        "Completar como Consumidor Final cuando falta la condición de IVA",
+        value=True,
+        help=(
+            "Activado: completa las condiciones de IVA vacías como Consumidor Final. "
+            "Desactivado: esas filas se envían a Revisar errores. "
+            "No cambia las condiciones informadas en el archivo."
+        ),
+    )
+
 if ARCHIVO_EJEMPLO.is_file():
     st.download_button(
         "📥 Descargar Excel crudo de ejemplo",
@@ -31,7 +56,7 @@ else:
 archivo_subido = st.file_uploader(
     "Subí el Excel de ventas que querés procesar",
     type=["xlsx"],
-    help="Debe incluir id_venta, fecha, cliente, cuit, metodo_pago, monto_total y estado.",
+    help="Debe incluir id_venta, fecha, cliente, metodo_pago, monto_total y estado, más una columna cuit, cuil o documento. condicion_iva y tipo_documento son opcionales.",
 )
 
 if archivo_subido is not None:
@@ -43,7 +68,11 @@ else:
 if archivo_a_procesar is not None:
     try:
         with st.spinner("Validando ventas y preparando el Excel…"):
-            validas, errores = procesar_ventas(archivo_a_procesar)
+            validas, errores = procesar_ventas(
+                archivo_a_procesar,
+                tope_consumidor_final=tope_consumidor_final,
+                asumir_consumidor_final=asumir_consumidor_final,
+            )
             excel_limpio = crear_excel_limpio(validas, errores)
 
         st.success("Archivo procesado. Revisá los totales antes de descargarlo.")

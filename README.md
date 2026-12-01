@@ -1,8 +1,8 @@
 # Limpieza de ventas
 
-Automatización de datos para preparar archivos de ventas para facturación. Se carga un Excel, se normalizan nombres, fechas, CUIT y montos; después se muestran los totales de neto e IVA y se descarga un nuevo libro con tres pestañas: **Resumen**, **Listo para facturar** y **Revisar errores**.
+Automatización de datos para preparar archivos de ventas para revisión e importación. Se carga un Excel, se normalizan nombres, fechas y montos; después se muestran los totales de neto e IVA y se descarga un libro con **Resumen**, **Listo para facturar** y **Revisar errores**.
 
-El proceso envía a revisión todas las filas que compartan un `id_venta`, verifica formato, prefijo y dígito de control del CUIT, y marca fechas inválidas o montos vacíos, cero o negativos. La verificación del CUIT es matemática; no consulta su existencia o estado en ARCA. El IVA se calcula al 21% sobre las ventas válidas.
+La app clasifica CUIT, CUIL y DNI; también permite ventas a Consumidor Final sin documento por debajo del tope configurado. La condición del receptor puede venir en `condicion_iva` o completarse con la opción de la barra lateral. Las filas duplicadas y las que no cumplen los controles van a revisión. El CUIT/CUIL se valida matemáticamente, sin consultar existencia o estado en ARCA. El cálculo de IVA al 21% es una regla de ejemplo.
 
 ## Cómo ejecutarlo
 
@@ -14,7 +14,7 @@ py -m venv venv
 .\venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-La app acepta archivos `.xlsx` con las columnas `id_venta`, `fecha`, `cliente`, `cuit`, `metodo_pago`, `monto_total` y `estado`. El archivo de ejemplo usa datos ficticios y está en `data/ventas_sucias.xlsx`.
+La app acepta `.xlsx` con `id_venta`, `fecha`, `cliente`, `metodo_pago`, `monto_total` y `estado`, más una columna de identificación (`cuit`, `cuil` o `documento`). `tipo_documento` y `condicion_iva` son opcionales. El ejemplo usa identificadores sintéticos y está en `data/ventas_sucias.xlsx`.
 
 
 
