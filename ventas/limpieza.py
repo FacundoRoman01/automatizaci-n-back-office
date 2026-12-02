@@ -235,6 +235,8 @@ def _clasificar_documento(fila, asumir_consumidor_final, tope_consumidor_final):
 
 def _motivo_error(fila):
     errores = []
+    if pd.isna(fila["id_venta"]) or not str(fila["id_venta"]).strip():
+        errores.append("ID de venta vacío")
     if fila["id_duplicado"]:
         errores.append("ID de venta duplicado")
     if pd.isna(fila["fecha_limpia"]):

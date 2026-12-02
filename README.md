@@ -14,6 +14,17 @@ py -m venv venv
 .\venv\Scripts\python.exe -m streamlit run app.py
 ```
 
+## Pruebas
+
+Para ejecutar las pruebas automáticas en desarrollo:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+GitHub Actions también ejecuta la suite en cada push y pull request.
+
 La app acepta `.xlsx` con `id_venta`, `fecha`, `cliente`, `metodo_pago`, `monto_total` y `estado`, más una columna de identificación (`cuit`, `cuil` o `documento`). `tipo_documento` y `condicion_iva` son opcionales. El ejemplo usa identificadores sintéticos y está en `data/ventas_sucias.xlsx`.
 
 
